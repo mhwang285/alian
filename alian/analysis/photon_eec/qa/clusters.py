@@ -48,53 +48,54 @@ class ClusterQA:
 
     def apply_cuts(self):
         self.df = self.selector.event.apply_to(self.df)
-        self.df = self.df.Define("cluster_pt", "cluster_energy / cosh(cluster_eta)")
+        self.df = self.selector.cluster.apply_to(self.df)
+        # self.df = self.df.Define("cluster_pt", "cluster_energy / cosh(cluster_eta)")
         self.note_time("Cuts applied")
 
     def create_histos(self):
         self.histos['E'] = self.df.Histo1D(
             ("E", 'Cluster energy distribution;#it{E} (GeV);Counts', 200, 0, 100),
-            "cluster_energy"
+            "cluster_energy_selected"
         )
         self.histos['pT'] = self.df.Histo1D(
             ("pT", 'Cluster #it{p}_{T} distribution;#it{p}_{T} (GeV/#it{c});Counts', 200, 0, 100),
-            "cluster_pt"
+            "cluster_pt_selected"
         )
         self.histos['m02'] = self.df.Histo1D(
             ("m02", 'Cluster shape;#it{M}_{02};Counts', 400, 0, 2),
-            "cluster_m02"
+            "cluster_m02_selected"
         )
         self.histos['time'] = self.df.Histo1D(
             ("time", 'Cluster time;time (ns);Counts', 120, -30, 30),
-            "cluster_time"
+            "cluster_time_selected"
         )
         self.histos['ncells'] = self.df.Histo1D(
             ("ncells", 'Cluster cell multiplicity;n_{cells};Counts', 25, -0.5, 24.5),
-            "cluster_ncells"
+            "cluster_ncells_selected"
         )
         self.histos['exoticity'] = self.df.Histo1D(
             ("exoticity", 'Cluster exoticity;exoticity;Counts', 2, -0.5, 1.5),
-            "cluster_exoticity"
+            "cluster_exoticity_selected"
         )
         self.histos['nlm'] = self.df.Histo1D(
             ("nlm", 'Number of local maxima;NLM;Counts', 10, -0.5, 9.5),
-            "cluster_nlm"
+            "cluster_nlm_selected"
         )
         self.histos['m02_pt'] = self.df.Histo2D(
             ("m02_pt", 'Cluster #it{p}_{T} vs. #it{M}_{02};#it{M}_{02};#it{p}_{T} (GeV/#it{c})', 400, 0, 2, 100, 0, 100),
-            "cluster_m02", "cluster_pt"
+            "cluster_m02_selected", "cluster_pt_selected"
         )
         self.histos['time_pt'] = self.df.Histo2D(
             ("time_pt", 'Cluster #it{p}_{T} vs. time;time (ns);#it{p}_{T} (GeV/#it{c})', 120, -30, 30, 100, 0, 100),
-            "cluster_time", "cluster_pt"
+            "cluster_time_selected", "cluster_pt_selected"
         )
         self.histos['pt_exoticity'] = self.df.Histo2D(
             ("pt_exoticity", 'Cluster exoticity vs. #it{p}_{T};#it{p}_{T};exoticity', 100, 0, 100, 2, -0.5, 1.5),
-            "cluster_pt", "cluster_exoticity"
+            "cluster_pt_selected", "cluster_exoticity_selected"
         )
         self.histos['eta_phi'] = self.df.Histo2D(
             ("eta_phi", 'Cluster #eta-#phi distribution;#eta;#phi', 200, -0.9, 0.9, 200, 0, 2*np.pi),
-            "cluster_eta", "cluster_phi"
+            "cluster_eta_selected", "cluster_phi_selected"
         )
         self.note_time("Histograms defined")
 
